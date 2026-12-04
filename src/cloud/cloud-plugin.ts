@@ -4,6 +4,7 @@
 import { registerSettingsSection } from '@/plugins/plugin-registry';
 import {
   SettingsDomainIcon,
+  SettingsRedirectsIcon,
   SettingsPlansIcon,
   SettingsAnalyticsIcon,
   SettingsBackupsIcon,
@@ -14,6 +15,7 @@ import {
   PagesLayersIcon,
 } from '@/shared/icons';
 import DomainSection from './settings/DomainSection';
+import RedirectsSection from './settings/RedirectsSection';
 import PlansSection from './settings/PlansSection';
 import AnalyticsSection from './settings/AnalyticsSection';
 import BackupsSection from './settings/BackupsSection';
@@ -43,6 +45,17 @@ export function initCloudPlugin(): void {
     category: 'General',
     component: DomainSection,
     order: 1,
+  });
+  // Redirects — old address → new one, answered by the published site's
+  // Worker (code/project/redirects-config.ts). Next to Domain: both are
+  // about how the site is reached.
+  registerSettingsSection({
+    id: 'redirects',
+    label: 'Redirects',
+    icon: SettingsRedirectsIcon,
+    category: 'General',
+    component: RedirectsSection,
+    order: 1.5,
   });
   registerSettingsSection({
     id: 'plans',

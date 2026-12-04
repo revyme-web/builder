@@ -461,6 +461,30 @@ export const SettingsDomainIcon: React.FC<IconProps & { size?: number }> = ({
   </svg>
 );
 
+// Turn arrow — Settings → Redirects (old address → new one).
+export const SettingsRedirectsIcon: React.FC<IconProps & { size?: number }> = ({
+  size,
+  width,
+  height,
+  ...props
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={width ?? size ?? 14}
+    height={height ?? size ?? 14}
+    viewBox="0 0 14 14"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    <path d="M2 12.25V8.5a3 3 0 0 1 3-3h6.5" />
+    <path d="M9 2.75 11.75 5.5 9 8.25" />
+  </svg>
+);
+
 export const SettingsPlansIcon: React.FC<IconProps & { size?: number }> = ({
   size,
   width,
